@@ -1,7 +1,7 @@
 import requests
 URL_PRODUCTOS = "https://dummyjson.com/products"
 
-def obtener_productos(limite=10):
+def obtener_productos(limite=500, skip=0):
     """Consulta DummyJSON y devuelve la lista 'products'.
 
     Propaga RequestException si falla HTTP o la conexión y ValueError si
@@ -51,6 +51,94 @@ def filtrar_productos(productos, categoria=None, precio_max=None, solo_disponibl
             lista.append(x)
     return lista
         
-        
+def calcular_estadisticas(productos):
+    total = len(productos)
+    suma = 0
+    stock = 0
+    precio_medio = 0
+    mas_caro = None
+    unidades_en_stock = 0
+    por_categoria = { }
 
+    if total != 0:
+        mas_caro = productos[0] # Esto nos dará el que precio mayor
+        for x in productos:
+            suma=+ x["price"]
+            stock=+ x["stock"]
+            if (mas_caro["price"] < x["price"]):
+                mas_caro = x
+            categoria = x["category"]
+            por_categoria[categoria] = por_categoria.get(categoria, 0) +1
         
+    precio_medio = suma / total
+    res = {
+        "total": total,
+        "precio_medio": precio_medio,
+        "stock": stock,
+        "mas_caro": mas_caro
+    }    
+    return res
+
+
+
+# Apartado 5
+def analizar_reviews(producto):
+    review = producto.get("reviews", []) # .get() si no le indicas que te devuelva una lista vacia su valor por defecto es None.
+    num_reviews = len(review)
+
+    diccionario = {
+        "num_reviews": num_reviews,
+        "media_reviews": None,
+        "positivas": 0
+    }
+
+    if num_reviews != 0:
+        suma = 0 
+        positivas = 0
+        for x in review:
+            suma+= x["rating"]
+            if x["rating"] >= 4:
+                positivas += 1
+        media_reviews = round(suma / num_reviews, 2) 
+    
+        diccionario = {
+            "num_reviews": num_reviews,
+            "media_reviews": media_reviews,
+            "positivas": positivas
+        }
+    return diccionario
+
+# def mostrar_ficha(producto):
+
+
+def generar_alertas(productos, umbral=5):
+    alertas = []
+    for x in productos:
+        if x["stock"] == 0:
+            alerta = {
+                "id_producto": x["id"],
+                "titulo": x["title"],
+                "tipo": "AGOTADO",
+                "mensaje": "Sin unidades del producto"
+            }
+            alertas.append(alerta)
+        elif x["stock"] <= umbral:
+            alerta = {
+                "id_producto": x["id"],
+                "titulo": x["title"],
+                "tipo": "STOCK_BAJO",
+                "mensaje": "Pocas unidades del producto"
+            }
+            alertas.append(alerta)
+        
+        if x["rating"] < 3:
+            alerta = {
+                "id_producto": x["id"],
+                "titulo": x["title"],
+                "tipo": "VALORACION BAJA",
+                "mensaje": f"Valoracion {x["rating"]} baja"
+            }
+            alertas.append(alerta)
+    return alertas
+
+
