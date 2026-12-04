@@ -1,0 +1,93 @@
+$ python3 main.py
+
+=== CENTRO DE CONTROL DE COPIAS ===
+1. Listar todas las tareas
+2. Buscar una tarea por ID
+3. Filtrar tareas por estado
+4. Consultar almacenes
+5. Mostrar alertas
+0. Salir
+Opción: 1
+---
+ID    SERVIDOR     DESTINO  ESTADO       GB ACTIVA
+-------------------------------------------------------
+BK01  web01        NAS-01   correcta     12 Sí    
+BK02  db01         NAS-02   fallida      24 Sí    
+BK03  dns01        USB-01   correcta      2 Sí    
+BK04  app01        NAS-01   pendiente    15 Sí    
+BK05  files01      NAS-02   correcta     30 Sí    
+BK06  proxy01      USB-01   fallida       5 Sí    
+BK07  monitor01    NAS-01   correcta      4 No    
+BK08  intranet01   NAS-02   pendiente     9 Sí    
+
+=== CENTRO DE CONTROL DE COPIAS ===
+1. Listar todas las tareas
+2. Buscar una tarea por ID
+3. Filtrar tareas por estado
+4. Consultar almacenes
+5. Mostrar alertas
+0. Salir
+Opción: 2
+---
+ID: bk02
+ID    SERVIDOR     DESTINO  ESTADO       GB ACTIVA
+-------------------------------------------------------
+BK02  db01         NAS-02   fallida      24 Sí    
+
+=== CENTRO DE CONTROL DE COPIAS ===
+1. Listar todas las tareas
+2. Buscar una tarea por ID
+3. Filtrar tareas por estado
+4. Consultar almacenes
+5. Mostrar alertas
+0. Salir
+Opción: 3
+---
+Estado: fallida
+ID    SERVIDOR     DESTINO  ESTADO       GB ACTIVA
+-------------------------------------------------------
+BK02  db01         NAS-02   fallida      24 Sí    
+BK06  proxy01      USB-01   fallida       5 Sí    
+
+=== CENTRO DE CONTROL DE COPIAS ===
+1. Listar todas las tareas
+2. Buscar una tarea por ID
+3. Filtrar tareas por estado
+4. Consultar almacenes
+5. Mostrar alertas
+0. Salir
+Opción: 4
+---
+ALMACÉN      CAP.   USADO   LIBRE    OCUP.
+--------------------------------------------
+NAS-01        120      78      42    65.0%
+NAS-02         90      75      15    83.3%
+USB-01         50      23      27    46.0%
+
+=== CENTRO DE CONTROL DE COPIAS ===
+1. Listar todas las tareas
+2. Buscar una tarea por ID
+3. Filtrar tareas por estado
+4. Consultar almacenes
+5. Mostrar alertas
+0. Salir
+Opción: 5
+---
+1. BK02: última copia fallida (db01)
+2. BK06: última copia fallida (proxy01)
+3. NAS-01: ocupación alta (65.0%)
+4. NAS-02: ocupación alta (83.3%)
+5. BK02: sin espacio en NAS-02 (necesita 24 GB; hay 15 GB)
+6. BK05: sin espacio en NAS-02 (necesita 30 GB; hay 15 GB)
+
+=== CENTRO DE CONTROL DE COPIAS ===
+1. Listar todas las tareas
+2. Buscar una tarea por ID
+3. Filtrar tareas por estado
+4. Consultar almacenes
+5. Mostrar alertas
+0. Salir
+Opción: 0
+---
+Fin del programa.
+$ 
