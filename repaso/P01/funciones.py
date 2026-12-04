@@ -1,3 +1,49 @@
+def mostrar_menu():
+    print("=== CONSOLA DE INVENTARIO LINUX ===")
+    print("1. Ver inventario \n2. Buscar servidor por ID \n3. Filtrar por rol\n4. Resumen de la infraestructura\n5. Ver servicios de un servidor\n6. Cambiar estado de un servidor\n7. Cambiar estado de un servicio\n0. Salir")
+
+def menu(servidores):
+    while True:
+        mostrar_menu()
+        opcion = int(input("Elige una opcion: "))
+        match opcion:
+            case 1:
+                print("Has elegido la opcion 1")
+                mostrar_inventario(servidores)
+            case 2:
+                print("Has elegido la opcion 2")
+                id = int(input("Ingresa el id del servidor: "))
+                servidor = buscar_por_id(servidores, id)
+                if servidor != None:
+                    mostrar_inventario([servidor])
+                else:
+                    print("No se encontro ningun servidor con ese ID")
+            case 3:
+                print("Has elegido la opcion 3")
+                rol = input("Ingrese el rol del servidor: ")
+                servidor = filtrar_por_rol(servidores, rol)
+                if rol:
+                    mostrar_inventario(servidor)
+                else:
+                    print("No se encontro ningun servidor con ese rol")
+            case 4:
+                print("Has elegido la opcion 4")
+                mostrar_resumen(servidores)
+            case 5:
+                print("Has elegido la opcion 5")
+                numero = int(input("Ingresa el numero del servidor: "))
+                mostrar_servicios(servidores[numero])
+            case 6:
+                print("Has elegido la opcion 6")
+            case 7:
+                print("Has elegido la opcion 7")
+            case 8:
+                print("Has elegido la opcion 8")
+            case 0:
+                return
+            case _:
+                print("No ha indicado ninguna opcion contemplada")
+
 def mostrar_inventario(servidores):
     """Muestra la información básica de los servidores recibidos."""
     if not servidores:
@@ -108,16 +154,75 @@ def mostrar_resumen(servidores):
 #APARTADO 6. DICCIONARIOS ANIDADOS
 def mostrar_servicios(servidor):
     """Muestra los servicios y su estado en un servidor."""
+    if not servidor:
+        print("Datos del servidor no validos")
+        return #Para comprobar que el servidor tiene datos dentro
     
+    servicios = servidor.get('servicios', {})
+    if not servicios:
+        print("No hay servicios disponibles")
+        return
+    
+    for servicio, estado in servicios.items():
+        print(f"Servicio: {servicio:<10}  Estado: {estado:<5}")
+
 
 
 def mostrar_servicios_empresa(servidores):
     """Muestra los servicios y su estado de todos los servidores."""
-
+    if not servidores:
+        print("La lista esta vacia")
+        return
+    
+    for x in servidores:
+        mostrar_servicios(x)
+        print("-"*40)
 
 
 def contar_servicios_inactivos(servidores):
     """Cuenta servicios inactivos en servidores encendidos.
        y lo devuelve comoo resultado"""
+    inactivos = 0
+    for x in servidores:
+        if x['estado'] == "encendido":
+            for estado in x["servicios"].values():
+                if estado == "inactivo":
+                    inactivos += 1
+    return inactivos
 
-    
+# APARTADO 7
+def cambiar_estado(servidores, identificador, nuevo_estado):
+    """Simula un cambio entre 'encendido' y 'apagado'."""
+    if not servidores:
+        print("servidor no valido")
+        return
+
+    if nuevo_estado not in ("encendido", "apagado"):
+        raise ValueError(f"Estado {nuevo_estado} no permitido")
+
+    for x in servidores:
+        if x['id'] == identificador:
+            x['estado'] = nuevo_estado
+            return x
+
+    raise ValueError("No existe un servidor con ese ID.")
+
+def cambiar_servicio(servidores, identificador, nombre_servicio, nuevo_estado):
+    """Simula un cambio entre 'activo' e 'inactivo'."""
+
+    if nuevo_estado not in ("inactivo", "activo"):
+        raise ValueError("Estado no permitido")
+
+    for x in servidores:
+        if x['id'] == identificador:
+            if x['estado'] != "encendido":
+                raise ValueError("Tiene que estar el servidor encendido")
+            if nombre_servicio not in x['servicios']:
+                raise ValueError("Estado no permitido")
+            x["servicios"][nombre_servicio] = nuevo_estado
+            return
+
+    if identificador not in servidores:
+        raise ValueError("No existe un servidor con ese ID")
+                 
+            
