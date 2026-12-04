@@ -28,6 +28,7 @@ import funciones as f
 
 try:
     f.cambiar_servicio(SERVIDORES, 101, "ssh", "inactivo")
-    f.mostrar_servicios_empresa(SERVIDORES)
 except ValueError as e:
     print(f"Error: {e}")
+
+f.mostrar_servicios_empresa(SERVIDORES)
